@@ -8,10 +8,17 @@ import os
 # API CONFIGURATION
 # ---------------------------------------------------------------
 # Set up the client to connect to Groq’s OpenAI-compatible endpoint.
-# To use your own key, replace the value below with your API key.
+# The key is read from the GROQ_API_KEY environment variable. Never write it here.
 
-API_KEY = "Your api goes here"
-CLIENT = OpenAI(api_key=API_KEY, base_url="url base from Groq")
+BASE_URL = "https://api.groq.com/openai/v1"
+
+
+def get_client() -> OpenAI:
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise RuntimeError("Set the GROQ_API_KEY environment variable first.")
+    return OpenAI(api_key=api_key, base_url=BASE_URL)
+
 
 # ---------------------------------------------------------------
 # QUERY FUNCTION
@@ -25,7 +32,7 @@ def query_llm(message: str) -> str:
     Returns:
         str: The models text response.
     """
-    response = CLIENT.chat.completions.create(
+    response = get_client().chat.completions.create(
         model="llama-3.3-70b-versatile",
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},

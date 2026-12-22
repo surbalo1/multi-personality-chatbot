@@ -112,10 +112,10 @@ git clone https://github.com/surbalo1/multi-personality-chatbot.git
 cd multi-personality-chatbot
 
 # Install dependencies
-pip install streamlit openai
+pip install -r requirements.txt
 
-# Add your API key in utils.py
-# API_KEY = "your_groq_api_key_here"
+# Set your API key for this terminal session
+export GROQ_API_KEY="your_groq_api_key_here"
 ```
 
 ### Running the App
@@ -141,7 +141,7 @@ multi-personality-chatbot/
 ├── 🌐 app.py             # Streamlit web interface
 ├── 🧠 chatbot_logic.py   # Core chatbot logic & personalities
 ├── 🔧 utils.py           # LLM integration & helpers
-├── 📝 replacements.txt   # Text processing rules
+├── 📦 requirements.txt   # Python dependencies
 └── 📄 README.md          # Documentation
 ```
 
@@ -223,7 +223,7 @@ Mr. Incredible: I2C (Inter-Integrated Circuit) is a synchronous...
 
 | Environment | Recommendation |
 |-------------|----------------|
-| Development | Store in `utils.py` (gitignored) |
+| Development | `GROQ_API_KEY` environment variable |
 | Production | Use environment variables |
 | Public repos | Never commit API keys |
 
@@ -249,7 +249,7 @@ Pull requests are welcome! Feel free to add new personalities or features.
 
 ## 📄 License
 
-Educational project for learning and portfolio demonstration.
+MIT License - see [LICENSE](LICENSE). Educational project for learning and portfolio demonstration.
 
 ---
 
